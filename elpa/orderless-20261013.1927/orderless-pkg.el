@@ -1,11 +1,11 @@
 ;; -*- no-byte-compile: t; lexical-binding: nil -*-
-(define-package "orderless" "20260927.2344"
+(define-package "orderless" "20261013.1927"
   "Completion style for matching regexps in any order."
   '((emacs  "27.1")
     (compat "31"))
   :url "https://github.com/oantolin/orderless"
-  :commit "3d2c2e6468ddf51e69c78e8212e5fd9006d2ce8a"
-  :revdesc "3d2c2e6468dd"
+  :commit "e271a8ec938929b726331236cf56d1c44571122e"
+  :revdesc "e271a8ec9389"
   :keywords '("matching" "completion")
   :authors '(("Omar Antolín Camarena" . "omar@matem.unam.mx"))
   :maintainers '(("Omar Antolín Camarena" . "omar@matem.unam.mx")

@@ -5,8 +5,8 @@
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; Maintainer: Protesilaos <info@protesilaos.com>
 ;; URL: https://github.com/protesilaos/modus-themes
-;; Package-Version: 20261005.1000
-;; Package-Revision: aedb41742ff3
+;; Package-Version: 20261015.953
+;; Package-Revision: 6272f81ae3fe
 ;; Package-Requires: ((emacs "28.1"))
 ;; Keywords: faces, theme, accessibility
 
@@ -4623,7 +4623,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(italic ((,c :slant italic)))
     `(cursor ((,c :background ,cursor)))
     `(fringe ((,c :background ,fringe :foreground ,fg-main)))
-    `(margin ((,c :background ,fringe :foreground ,fg-main)))
+    `(margin ((,c :background ,bg-main :foreground ,fg-main)))
     `(scroll-bar ((,c :background ,bg-main :foreground ,border)))
     `(tool-bar ((,c :background ,bg-dim :foreground ,fg-main)))
     `(vertical-border ((,c :foreground ,border)))
@@ -5281,7 +5281,9 @@ If COLOR is unspecified, then return :box unspecified."
     `(elfeed-search-date-face ((,c :foreground ,date-common)))
     `(elfeed-search-feed-face ((,c :foreground ,accent-1)))
     `(elfeed-search-filter-face ((,c :inherit modus-themes-bold)))
+    `(elfeed-search-marked-face ((,c :inherit modus-themes-mark-select)))
     `(elfeed-search-last-update-face ((,c :inherit modus-themes-bold :foreground ,date-common)))
+    `(elfeed-search-separator-face ((,c :inherit modus-themes-bold :foreground ,date-common :underline t)))
     `(elfeed-search-tag-face ((,c :foreground ,accent-0)))
     `(elfeed-search-title-face ((,c :foreground ,fg-dim)))
     `(elfeed-search-unread-count-face (( )))

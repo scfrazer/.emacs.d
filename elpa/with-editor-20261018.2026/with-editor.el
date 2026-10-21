@@ -6,8 +6,8 @@
 ;; Homepage: https://github.com/magit/with-editor
 ;; Keywords: processes terminals
 
-;; Package-Version: 20261009.1315
-;; Package-Revision: 3c390146741b
+;; Package-Version: 20261018.2026
+;; Package-Revision: fd559b37da8e
 ;; Package-Requires: (
 ;;     (emacs   "28.1")
 ;;     (compat  "31.0")
@@ -398,10 +398,11 @@ And some tools that do not handle $EDITOR properly also break."
            (if clients
                (let ((buf (current-buffer)))
                  (dolist (client clients)
-                   (message "client %S" client)
-                   (ignore-errors
-                     (server-send-string client "-error Canceled by user\n"))
-                   (delete-process client))
+	           (when-let* ((terminal (process-get client 'terminal))
+                               (_(eq (terminal-live-p terminal) t)))
+	             (delete-terminal terminal))
+                   (server-send-string client "-error Canceled by user\n")
+                   (server-delete-client client))
                  (when (buffer-live-p buf)
                    (kill-buffer buf)))
              ;; Fallback for when emacs was used as $EDITOR

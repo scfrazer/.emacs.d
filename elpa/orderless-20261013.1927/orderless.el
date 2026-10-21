@@ -5,8 +5,8 @@
 ;; Author: Omar Antolín Camarena <omar@matem.unam.mx>
 ;; Maintainer: Omar Antolín Camarena <omar@matem.unam.mx>, Daniel Mendler <mail@daniel-mendler.de>
 ;; Keywords: matching, completion
-;; Package-Version: 20260927.2344
-;; Package-Revision: 3d2c2e6468dd
+;; Package-Version: 20261013.1927
+;; Package-Revision: e271a8ec9389
 ;; URL: https://github.com/oantolin/orderless
 ;; Package-Requires: ((emacs "27.1") (compat "31"))
 
@@ -593,7 +593,9 @@ This function is part of the `orderless' completion style."
    (pcase orderless-expand-substring
      ('nil nil)
      ('prefix (completion-emacs21-try-completion string table pred point))
-     (_ (completion-substring-try-completion string table pred point)))
+     (_ (pcase (completion-substring-try-completion string table pred point)
+          (`(,str . ,pt) (cons (substring str 0 pt) pt))
+          (res res))))
    (catch 'orderless--many
      (pcase-let ((`(,prefix ,regexps ,ignore-case ,pred)
                   (orderless--compile string table pred))
