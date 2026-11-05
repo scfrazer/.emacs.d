@@ -24,37 +24,32 @@ Simple mode to edit YAML.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/xref-1.7.0/xref-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/xref-1.7.0/xref-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/xref-1.8.0/xref-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/xref-1.8.0/xref-autoloads.el"))
 
-(add-to-list 'load-path (directory-file-name
-                         (or (file-name-directory "/home/scfrazer/.emacs.d/elpa/xref-1.7.0/xref-autoloads.el") (car load-path))))
+
+
+(add-to-list 'load-path (or (and load-file-name (directory-file-name (file-name-directory load-file-name))) (car load-path)))
+
 
 
 
-(autoload 'xref-find-backend "xref" nil nil nil)
-
+(autoload 'xref-find-backend "xref")
 (define-obsolete-function-alias 'xref-pop-marker-stack #'xref-go-back "29.1")
-
 (autoload 'xref-go-back "xref" "\
 Go back to the previous position in xref history.
-To undo, use \\[xref-go-forward]." t nil)
-
+To undo, use \\[xref-go-forward]." t)
 (autoload 'xref-go-forward "xref" "\
-Go to the point where a previous \\[xref-go-back] was invoked." t nil)
-
+Go to the point where a previous \\[xref-go-back] was invoked." t)
 (autoload 'xref-marker-stack-empty-p "xref" "\
-Whether the xref back-history is empty." nil nil)
-
+Whether the xref back-history is empty.")
 (autoload 'xref-forward-history-empty-p "xref" "\
-Whether the xref forward-history is empty." nil nil)
-
+Whether the xref forward-history is empty.")
 (autoload 'xref-show-xrefs "xref" "\
 Display some Xref values produced by FETCHER using DISPLAY-ACTION.
 The meanings of both arguments are the same as documented in
 `xref-show-xrefs-function'.
 
-\(fn FETCHER DISPLAY-ACTION)" nil nil)
-
+(fn FETCHER DISPLAY-ACTION)")
 (autoload 'xref-find-definitions "xref" "\
 Find the definition of the identifier at point.
 With prefix argument or when there's no identifier at point,
@@ -67,18 +62,33 @@ buffer where the user can select from the list.
 
 Use \\[xref-go-back] to return back to where you invoked this command.
 
-\(fn IDENTIFIER)" t nil)
-
+(fn IDENTIFIER)" t)
 (autoload 'xref-find-definitions-other-window "xref" "\
 Like `xref-find-definitions' but switch to the other window.
+If this command needs to split the current window, it by default obeys
+the user options `split-height-threshold' and `split-width-threshold',
+when it decides whether to split the window horizontally or vertically.
 
-\(fn IDENTIFIER)" t nil)
-
+(fn IDENTIFIER)" t)
 (autoload 'xref-find-definitions-other-frame "xref" "\
 Like `xref-find-definitions' but switch to the other frame.
 
-\(fn IDENTIFIER)" t nil)
+(fn IDENTIFIER)" t)
+(autoload 'xref-find-by-kind "xref" "\
+Find some certain kind of definitions of the identifier at point.
 
+Prompt for KIND to search for.  With prefix argument or when there's no
+identifier at point, prompt for the identifier too.
+
+If only one location is found, display it in the selected window.
+Otherwise, display the list of the possible definitions in a
+buffer where the user can select from the list.
+
+Use \\[xref-go-back] to return back to where you invoked this command.
+
+When called programmatically, KIND should be one of supported symbols.
+
+(fn IDENTIFIER KIND)" t)
 (autoload 'xref-find-references "xref" "\
 Find references to the identifier at point.
 This command might prompt for the identifier as needed, perhaps
@@ -87,54 +97,93 @@ With prefix argument, or if `xref-prompt-for-identifier' is t,
 always prompt for the identifier.  If `xref-prompt-for-identifier'
 is nil, prompt only if there's no usable symbol at point.
 
-\(fn IDENTIFIER)" t nil)
-
+(fn IDENTIFIER)" t)
 (autoload 'xref-find-definitions-at-mouse "xref" "\
 Find the definition of identifier at or around mouse click.
 This command is intended to be bound to a mouse event.
 
-\(fn EVENT)" t nil)
-
+(fn EVENT)" t)
 (autoload 'xref-find-references-at-mouse "xref" "\
 Find references to the identifier at or around mouse click.
 This command is intended to be bound to a mouse event.
 
-\(fn EVENT)" t nil)
+(fn EVENT)" t)
+(autoload 'xref-mouse-mode "xref" "\
+Minor mode to bind Xref commands invoked using the mouse.
 
+See `global-xref-mouse-mode' if you want to enable this minor mode in
+all buffers.
+
+This is a minor mode.  If called interactively, toggle the
+`Xref-Mouse mode' mode.  If the prefix argument is positive,
+enable the mode, and if it is zero or negative, disable the mode.
+
+If called from Lisp, toggle the mode if ARG is `toggle'.  Enable
+the mode if ARG is nil, omitted, or is a positive number.
+Disable the mode if ARG is a negative number.
+
+To check whether the minor mode is enabled in the current buffer,
+evaluate `xref-mouse-mode'.
+
+The mode's hook is called both when the mode is enabled and when
+it is disabled.
+
+(fn &optional ARG)" t)
+(put 'global-xref-mouse-mode 'globalized-minor-mode t)
+(defvar global-xref-mouse-mode nil "\
+Non-nil if Global Xref-Mouse mode is enabled.
+See the `global-xref-mouse-mode' command
+for a description of this minor mode.
+Setting this variable directly does not take effect;
+either customize it (see the info node `Easy Customization')
+or call the function `global-xref-mouse-mode'.")
+(custom-autoload 'global-xref-mouse-mode "xref" nil)
+(autoload 'global-xref-mouse-mode "xref" "\
+Toggle Xref-Mouse mode in all buffers.
+With prefix ARG, enable Global Xref-Mouse mode if ARG is positive; otherwise,
+disable it.
+
+If called from Lisp, toggle the mode if ARG is `toggle'.
+Enable the mode if ARG is nil, omitted, or is a positive number.
+Disable the mode if ARG is a negative number.
+
+Xref-Mouse mode is enabled in all buffers where `xref-mouse-mode' would do
+it.
+
+See `xref-mouse-mode' for more information on Xref-Mouse mode.
+
+(fn &optional ARG)" t)
 (autoload 'xref-find-apropos "xref" "\
 Find all meaningful symbols that match PATTERN.
 The argument has the same meaning as in `apropos'.
 See `tags-apropos-additional-actions' for how to augment the
 output of this command when the backend is etags.
 
-\(fn PATTERN)" t nil)
+(fn PATTERN)" t)
  (define-key esc-map "." #'xref-find-definitions)
  (define-key esc-map "," #'xref-go-back)
  (define-key esc-map [?\C-,] #'xref-go-forward)
  (define-key esc-map "?" #'xref-find-references)
  (define-key esc-map [?\C-.] #'xref-find-apropos)
+ (define-key goto-map    "." 'xref-find-by-kind)
+ (define-key goto-map "\M-." 'xref-find-by-kind)
  (define-key ctl-x-4-map "." #'xref-find-definitions-other-window)
  (define-key ctl-x-5-map "." #'xref-find-definitions-other-frame)
-
 (autoload 'xref-references-in-directory "xref" "\
 Find all references to SYMBOL in directory DIR.
+See `xref-references-in-directory-function' for the implementation.
 Return a list of xref values.
 
-This function uses the Semantic Symbol Reference API, see
-`semantic-symref-tool-alist' for details on which tools are used,
-and when.
-
-\(fn SYMBOL DIR)" nil nil)
-
+(fn SYMBOL DIR)")
 (autoload 'xref-matches-in-directory "xref" "\
 Find all matches for REGEXP in directory DIR.
 Return a list of xref values.
 Only files matching some of FILES and none of IGNORES are searched.
 FILES is a string with glob patterns separated by spaces.
 IGNORES is a list of glob patterns for files to ignore.
+If DELIMITED is `symbol', only select matches that span full symbols.
 
-\(fn REGEXP FILES DIR IGNORES)" nil nil)
-
+(fn REGEXP FILES DIR IGNORES &optional DELIMITED)")
 (autoload 'xref-matches-in-files "xref" "\
 Find all matches for REGEXP in FILES.
 Return a list of xref values.
@@ -143,13 +192,13 @@ FILES must be a list of absolute file names.
 See `xref-search-program' and `xref-search-program-alist' for how
 to control which program to use when looking for matches.
 
-\(fn REGEXP FILES)" nil nil)
-
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "xref" '("xref-")))
-
+(fn REGEXP FILES)")
+(register-definition-prefixes "xref" '("xref-"))
 
 
-
+(provide 'xref-autoloads)
+
+
 )
 (let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/xr-2.2/xr-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/xr-2.2/xr-autoloads.el"))
 
@@ -397,7 +446,7 @@ it is disabled.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/with-editor-20261018.2026/with-editor-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/with-editor-20261018.2026/with-editor-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/with-editor-20261101.1104/with-editor-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/with-editor-20261101.1104/with-editor-autoloads.el"))
 
 
 
@@ -415,10 +464,10 @@ current Emacs instance as \"the editor\".
 
 PROCESS is only intended for use by `eat-exec-hook'.  When invoked
 interactively, INTERACTIVE is non-nil, which suppresses the call to
-\"clear\" (only relevant in `vterm-mode' and `eat-mode').
+\"clear\" (only relevant in `vterm-mode', `eat-mode', and `ghostel-mode').
 
 This command can be used in `shell-mode', `term-mode', `eshell-mode',
-`vterm-mode' and `eat-mode'.
+`vterm-mode', `eat-mode' and `ghostel-mode'.
 
 (fn &optional (ENVVAR \"EDITOR\") PROCESS INTERACTIVE)" t)
 (autoload 'with-editor-export-git-editor "with-editor" "\
@@ -1428,7 +1477,7 @@ with the specified `:load-path' the module cannot be found." t nil)
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/transient-20261001.1359/transient-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/transient-20261001.1359/transient-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/transient-20261101.1108/transient-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/transient-20261101.1108/transient-autoloads.el"))
 
 
 
@@ -1546,7 +1595,7 @@ Create `sr-speedbar' window." t nil)
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/rg-20261004.2129/rg-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/rg-20261004.2129/rg-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/rg-20261102.1804/rg-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/rg-20261102.1804/rg-autoloads.el"))
 
 
 
@@ -2144,7 +2193,7 @@ See `eldoc-documentation-strategy' for more detail.")
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/flymake-1.4.7/flymake-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/flymake-1.4.7/flymake-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/flymake-1.4.8/flymake-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/flymake-1.4.8/flymake-autoloads.el"))
 
 
 
@@ -2754,7 +2803,7 @@ it is disabled.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261015.953/modus-themes-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261015.953/modus-themes-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261031.1702/modus-themes-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261031.1702/modus-themes-autoloads.el"))
 
 
 
@@ -2966,7 +3015,7 @@ rest come from CORE-PALETTE.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/markdown-mode-20261009.18/markdown-mode-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/markdown-mode-20261009.18/markdown-mode-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/markdown-mode-20261022.55/markdown-mode-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/markdown-mode-20261022.55/markdown-mode-autoloads.el"))
 
 
 
@@ -3326,10 +3375,12 @@ This runs whenever a theme is loaded, but it can also be run interactively.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/goto-last-change-20150109.1823/goto-last-change-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/goto-last-change-20150109.1823/goto-last-change-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/goto-last-change-20261023.2339/goto-last-change-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/goto-last-change-20261023.2339/goto-last-change-autoloads.el"))
 
-(add-to-list 'load-path (directory-file-name
-                         (or (file-name-directory "/home/scfrazer/.emacs.d/elpa/goto-last-change-20150109.1823/goto-last-change-autoloads.el") (car load-path))))
+
+
+(add-to-list 'load-path (or (and load-file-name (directory-file-name (file-name-directory load-file-name))) (car load-path)))
+
 
 
 
@@ -3338,12 +3389,21 @@ Set point to the position of the last change.
 Consecutive calls set point to the position of the previous change.
 With a prefix arg (optional arg MARK-POINT non-nil), set mark so \\[exchange-point-and-mark]
 will return point to the current position.
+MINIMAL-LINE-DISTANCE defaults to `goto-last-change-minimal-line-distance'.
 
-\(fn &optional MARK-POINT MINIMAL-LINE-DISTANCE)" t nil)
+(fn &optional MARK-POINT MINIMAL-LINE-DISTANCE)" t)
+(autoload 'goto-last-change-with-auto-marks "goto-last-change" "\
+Call `goto-last-change', setting the mark only on the first of a series.
+MINIMAL-LINE-DISTANCE is passed to `goto-last-change'; interactively,
+it is the prefix argument.
 
-(if (fboundp 'register-definition-prefixes) (register-definition-prefixes "goto-last-change" '("goto-last-change-")))
-
+(fn &optional MINIMAL-LINE-DISTANCE)" t)
+(register-definition-prefixes "goto-last-change" '("goto-last-change-"))
 
+
+(provide 'goto-last-change-autoloads)
+
+
 )
 (let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/git-timemachine-20250128.940/git-timemachine-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/git-timemachine-20250128.940/git-timemachine-autoloads.el"))
 
@@ -3711,7 +3771,7 @@ Switch to *Deft* buffer and load files." t nil)
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/cmake-mode-20261002.1529/cmake-mode-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/cmake-mode-20261002.1529/cmake-mode-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/cmake-mode-20261027.1528/cmake-mode-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/cmake-mode-20261027.1528/cmake-mode-autoloads.el"))
 
 
 
@@ -4245,7 +4305,7 @@ it is disabled.
   (info-initialize)
   (setq Info-directory-list
         (append
-         '("/home/scfrazer/.emacs.d/elpa/dash-20260221.1346" "/home/scfrazer/.emacs.d/elpa/modus-themes-20261015.953" "/home/scfrazer/.emacs.d/elpa/orderless-20261013.1927" "/home/scfrazer/.emacs.d/elpa/flymake-1.4.7" "/home/scfrazer/.emacs.d/elpa/rg-20261004.2129" "/home/scfrazer/.emacs.d/elpa/transient-20261001.1359" "/home/scfrazer/.emacs.d/elpa/use-package-20230426.2324" "/home/scfrazer/.emacs.d/elpa/with-editor-20261018.2026" "/home/scfrazer/.emacs.d/elpa/compat-31.1.0.0")
+         '("/home/scfrazer/.emacs.d/elpa/dash-20260221.1346" "/home/scfrazer/.emacs.d/elpa/modus-themes-20261031.1702" "/home/scfrazer/.emacs.d/elpa/orderless-20261013.1927" "/home/scfrazer/.emacs.d/elpa/flymake-1.4.8" "/home/scfrazer/.emacs.d/elpa/rg-20261102.1804" "/home/scfrazer/.emacs.d/elpa/transient-20261101.1108" "/home/scfrazer/.emacs.d/elpa/use-package-20230426.2324" "/home/scfrazer/.emacs.d/elpa/with-editor-20261101.1104" "/home/scfrazer/.emacs.d/elpa/compat-31.1.0.0")
          Info-directory-list)))
 
 ;; Local Variables:
