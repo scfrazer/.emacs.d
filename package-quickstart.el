@@ -446,7 +446,7 @@ it is disabled.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/with-editor-20261101.1104/with-editor-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/with-editor-20261101.1104/with-editor-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/with-editor-20261109.2119/with-editor-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/with-editor-20261109.2119/with-editor-autoloads.el"))
 
 
 
@@ -464,7 +464,7 @@ current Emacs instance as \"the editor\".
 
 PROCESS is only intended for use by `eat-exec-hook'.  When invoked
 interactively, INTERACTIVE is non-nil, which suppresses the call to
-\"clear\" (only relevant in `vterm-mode', `eat-mode', and `ghostel-mode').
+\"clear\" (only relevant in `vterm-mode', `eat-mode' and `ghostel-mode').
 
 This command can be used in `shell-mode', `term-mode', `eshell-mode',
 `vterm-mode', `eat-mode' and `ghostel-mode'.
@@ -828,7 +828,7 @@ Format the current buffer according to the js-beautify command." nil nil)
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/vertico-20260913.1525/vertico-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/vertico-20260913.1525/vertico-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/vertico-20261126.1927/vertico-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/vertico-20261126.1927/vertico-autoloads.el"))
 
 
 
@@ -1477,7 +1477,7 @@ with the specified `:load-path' the module cannot be found." t nil)
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/transient-20261101.1108/transient-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/transient-20261101.1108/transient-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/transient-20261113.1458/transient-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/transient-20261113.1458/transient-autoloads.el"))
 
 
 
@@ -2439,7 +2439,7 @@ Major mode for editing Python files, using tree-sitter library.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/orderless-20261013.1927/orderless-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/orderless-20261013.1927/orderless-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/orderless-20261128.1159/orderless-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/orderless-20261128.1159/orderless-autoloads.el"))
 
 
 
@@ -2803,7 +2803,7 @@ it is disabled.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261031.1702/modus-themes-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261031.1702/modus-themes-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261129.1148/modus-themes-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261129.1148/modus-themes-autoloads.el"))
 
 
 
@@ -3015,7 +3015,7 @@ rest come from CORE-PALETTE.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/markdown-mode-20261022.55/markdown-mode-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/markdown-mode-20261022.55/markdown-mode-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/markdown-mode-20261125.945/markdown-mode-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/markdown-mode-20261125.945/markdown-mode-autoloads.el"))
 
 
 
@@ -3771,7 +3771,7 @@ Switch to *Deft* buffer and load files." t nil)
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/cmake-mode-20261027.1528/cmake-mode-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/cmake-mode-20261027.1528/cmake-mode-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/cmake-mode-20261119.1320/cmake-mode-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/cmake-mode-20261119.1320/cmake-mode-autoloads.el"))
 
 
 
@@ -4305,7 +4305,7 @@ it is disabled.
   (info-initialize)
   (setq Info-directory-list
         (append
-         '("/home/scfrazer/.emacs.d/elpa/dash-20260221.1346" "/home/scfrazer/.emacs.d/elpa/modus-themes-20261031.1702" "/home/scfrazer/.emacs.d/elpa/orderless-20261013.1927" "/home/scfrazer/.emacs.d/elpa/flymake-1.4.8" "/home/scfrazer/.emacs.d/elpa/rg-20261102.1804" "/home/scfrazer/.emacs.d/elpa/transient-20261101.1108" "/home/scfrazer/.emacs.d/elpa/use-package-20230426.2324" "/home/scfrazer/.emacs.d/elpa/with-editor-20261101.1104" "/home/scfrazer/.emacs.d/elpa/compat-31.1.0.0")
+         '("/home/scfrazer/.emacs.d/elpa/dash-20260221.1346" "/home/scfrazer/.emacs.d/elpa/modus-themes-20261129.1148" "/home/scfrazer/.emacs.d/elpa/orderless-20261128.1159" "/home/scfrazer/.emacs.d/elpa/flymake-1.4.8" "/home/scfrazer/.emacs.d/elpa/rg-20261102.1804" "/home/scfrazer/.emacs.d/elpa/transient-20261113.1458" "/home/scfrazer/.emacs.d/elpa/use-package-20230426.2324" "/home/scfrazer/.emacs.d/elpa/with-editor-20261109.2119" "/home/scfrazer/.emacs.d/elpa/compat-31.1.0.0")
          Info-directory-list)))
 
 ;; Local Variables:

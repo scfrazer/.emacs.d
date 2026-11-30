@@ -5,8 +5,8 @@
 ;; Author: Omar Antolín Camarena <omar@matem.unam.mx>
 ;; Maintainer: Omar Antolín Camarena <omar@matem.unam.mx>, Daniel Mendler <mail@daniel-mendler.de>
 ;; Keywords: matching, completion
-;; Package-Version: 20261013.1927
-;; Package-Revision: e271a8ec9389
+;; Package-Version: 20261128.1159
+;; Package-Revision: 4ca773f20884
 ;; URL: https://github.com/oantolin/orderless
 ;; Package-Requires: ((emacs "27.1") (compat "31"))
 
@@ -386,9 +386,6 @@ SEP defaults to space."
                     (lambda (x) (if (equal x "\\\\") x "\0"))
                     string 'fixedcase 'literal)
                    quo t))))
-
-(define-obsolete-function-alias 'orderless-escapable-split-on-space
-  #'orderless-escapable-split "1.6")
 
 (defun orderless--dispatch (dispatchers default string index total)
   "Run DISPATCHERS to compute matching styles for STRING.

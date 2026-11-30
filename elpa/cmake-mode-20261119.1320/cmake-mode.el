@@ -1,7 +1,7 @@
 ;;; cmake-mode.el --- major-mode for editing CMake sources -*- lexical-binding: t; -*-
 
-;; Package-Version: 20261027.1528
-;; Package-Revision: aa4fae824a02
+;; Package-Version: 20261119.1320
+;; Package-Revision: 2803b0fd98c2
 ;; Package-Requires: ((emacs "24.1"))
 
 ; Distributed under the OSI-approved BSD 3-Clause License.  See accompanying
