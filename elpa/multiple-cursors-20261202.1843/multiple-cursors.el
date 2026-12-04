@@ -3,8 +3,8 @@
 ;; Copyright (C) 2012-2016 Magnar Sveen
 
 ;; Author: Magnar Sveen <magnars@gmail.com>
-;; Package-Version: 20260419.931
-;; Package-Revision: 94b8b07a4bab
+;; Package-Version: 20261202.1843
+;; Package-Revision: a2babbea61af
 ;; Package-Requires: ((emacs "24.4") (cl-lib "0.5"))
 ;; Keywords: editing cursors
 ;; Homepage: https://github.com/magnars/multiple-cursors.el

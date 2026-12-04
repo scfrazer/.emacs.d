@@ -5,8 +5,8 @@
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; Maintainer: Protesilaos <info@protesilaos.com>
 ;; URL: https://github.com/protesilaos/modus-themes
-;; Package-Version: 20261129.1148
-;; Package-Revision: 11ad2668253c
+;; Package-Version: 20261202.939
+;; Package-Revision: 8059d6b1d9ff
 ;; Package-Requires: ((emacs "28.1"))
 ;; Keywords: faces, theme, accessibility
 
@@ -5681,6 +5681,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(highlight-changes ((,c :foreground ,warning :underline nil)))
     `(highlight-changes-delete ((,c :foreground ,err :underline t)))
     `(hl-line ((,c :background ,bg-hl-line :extend t)))
+    `(hl-line-nonselected ((,c :background ,bg-dim :extend t)))
 ;;;;; highlight-numbers
     `(highlight-numbers-number ((,c :foreground ,constant)))
 ;;;;; highlight-thing
@@ -6253,6 +6254,7 @@ If COLOR is unspecified, then return :box unspecified."
        (((supports :box t))
         ,@(modus-themes--box border-mode-line-inactive nil nil))
        (t :underline ,border-mode-line-inactive)))
+    `(mode-line-recursive-edit ((,c :inherit modus-themes-bold :foreground ,modeline-warning)))
 ;;;;; mood-line
     `(mood-line-modified ((,c :inherit modus-themes-slant)))
     `(mood-line-status-error ((,c :foreground ,err)))

@@ -2487,7 +2487,7 @@ Match COMPONENT against the keywords in `orderless-kwd-alist'.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/multiple-cursors-20260419.931/multiple-cursors-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/multiple-cursors-20260419.931/multiple-cursors-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/multiple-cursors-20261202.1843/multiple-cursors-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/multiple-cursors-20261202.1843/multiple-cursors-autoloads.el"))
 
 
 
@@ -2803,7 +2803,7 @@ it is disabled.
 
 
 )
-(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261129.1148/modus-themes-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261129.1148/modus-themes-autoloads.el"))
+(let ((load-true-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261202.939/modus-themes-autoloads.el")(load-file-name "/home/scfrazer/.emacs.d/elpa/modus-themes-20261202.939/modus-themes-autoloads.el"))
 
 
 
@@ -4305,7 +4305,7 @@ it is disabled.
   (info-initialize)
   (setq Info-directory-list
         (append
-         '("/home/scfrazer/.emacs.d/elpa/dash-20260221.1346" "/home/scfrazer/.emacs.d/elpa/modus-themes-20261129.1148" "/home/scfrazer/.emacs.d/elpa/orderless-20261128.1159" "/home/scfrazer/.emacs.d/elpa/flymake-1.4.8" "/home/scfrazer/.emacs.d/elpa/rg-20261102.1804" "/home/scfrazer/.emacs.d/elpa/transient-20261113.1458" "/home/scfrazer/.emacs.d/elpa/use-package-20230426.2324" "/home/scfrazer/.emacs.d/elpa/with-editor-20261109.2119" "/home/scfrazer/.emacs.d/elpa/compat-31.1.0.0")
+         '("/home/scfrazer/.emacs.d/elpa/dash-20260221.1346" "/home/scfrazer/.emacs.d/elpa/modus-themes-20261202.939" "/home/scfrazer/.emacs.d/elpa/orderless-20261128.1159" "/home/scfrazer/.emacs.d/elpa/flymake-1.4.8" "/home/scfrazer/.emacs.d/elpa/rg-20261102.1804" "/home/scfrazer/.emacs.d/elpa/transient-20261113.1458" "/home/scfrazer/.emacs.d/elpa/use-package-20230426.2324" "/home/scfrazer/.emacs.d/elpa/with-editor-20261109.2119" "/home/scfrazer/.emacs.d/elpa/compat-31.1.0.0")
          Info-directory-list)))
 
 ;; Local Variables:

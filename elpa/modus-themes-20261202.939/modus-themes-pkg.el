@@ -1,10 +1,10 @@
 ;; -*- no-byte-compile: t; lexical-binding: nil -*-
-(define-package "modus-themes" "20261129.1148"
+(define-package "modus-themes" "20261202.939"
   "Elegant, highly legible and customizable themes."
   '((emacs "28.1"))
   :url "https://github.com/protesilaos/modus-themes"
-  :commit "11ad2668253cbec89ab9b0e61d98b7db3c62f380"
-  :revdesc "11ad2668253c"
+  :commit "8059d6b1d9ff4a16068710eb5a581b1bdfde6dfc"
+  :revdesc "8059d6b1d9ff"
   :keywords '("faces" "theme" "accessibility")
   :authors '(("Protesilaos" . "info@protesilaos.com"))
   :maintainers '(("Protesilaos" . "info@protesilaos.com")))
