@@ -5,8 +5,8 @@
 ;; Author: Omar Antolín Camarena <omar@matem.unam.mx>, Daniel Mendler <mail@daniel-mendler.de>
 ;; Maintainer: Omar Antolín Camarena <omar@matem.unam.mx>, Daniel Mendler <mail@daniel-mendler.de>
 ;; Created: 2020
-;; Package-Version: 20261010.1524
-;; Package-Revision: 381af583d253
+;; Package-Version: 20261213.1826
+;; Package-Revision: 9b4e59268028
 ;; Package-Requires: ((emacs "29.1") (compat "31"))
 ;; URL: https://github.com/minad/marginalia
 ;; Keywords: docs, help, matching, completion
@@ -170,6 +170,7 @@ matched case-sensitively."
 (defcustom marginalia-command-categories
   `((,#'imenu . imenu)
     (,#'recentf-open . file)
+    (,#'remove-hook . function)
     (,#'where-is . command))
   "Associate commands with a completion category.
 The value of `this-command' is used as key for the lookup."

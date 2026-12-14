@@ -6,8 +6,8 @@
 ;; Homepage: https://github.com/magit/with-editor
 ;; Keywords: processes terminals
 
-;; Package-Version: 20261109.2119
-;; Package-Revision: 1e1e0a322e6c
+;; Package-Version: 20261209.2124
+;; Package-Revision: 160c8cfe18ca
 ;; Package-Requires: (
 ;;     (emacs   "28.1")
 ;;     (compat  "31.1")
@@ -408,10 +408,6 @@ And some tools that do not handle $EDITOR properly also break."
                    (server-delete-client client))
                  (when (buffer-live-p buf)
                    (kill-buffer buf)))
-             ;; Fallback for when emacs was used as $EDITOR
-             ;; instead of emacsclient or the sleeping editor.
-             ;; See https://github.com/magit/magit/issues/2258.
-             (ignore-errors (delete-file buffer-file-name))
              (kill-buffer)))
           (t
            (save-buffer)

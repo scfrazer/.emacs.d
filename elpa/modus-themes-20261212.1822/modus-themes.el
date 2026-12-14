@@ -5,8 +5,8 @@
 ;; Author: Protesilaos <info@protesilaos.com>
 ;; Maintainer: Protesilaos <info@protesilaos.com>
 ;; URL: https://github.com/protesilaos/modus-themes
-;; Package-Version: 20261202.939
-;; Package-Revision: 8059d6b1d9ff
+;; Package-Version: 20261212.1822
+;; Package-Revision: 8ef41024a651
 ;; Package-Requires: ((emacs "28.1"))
 ;; Keywords: faces, theme, accessibility
 
@@ -3852,11 +3852,9 @@ Use `modus-themes-sort' to sort by light and then dark background."
     modus-themes-items))
 
 (defun modus-themes-known-p (themes)
-  "Return THEMES if they are among `modus-themes-get-themes' else nil.
+  "Return THEMES if they are among `modus-themes-get-all-known-themes' else nil.
 THEMES is either a list of symbols, like `modus-themes-items' or a
-symbol.
-
-With optional SHOW-ERROR, throw an error instead of returning nil."
+symbol."
   (let ((known-themes (modus-themes-get-all-known-themes)))
     (cond
      ((symbolp themes)
@@ -5388,6 +5386,7 @@ If COLOR is unspecified, then return :box unspecified."
     `(erc-input-face ((,c :foreground ,fnname)))
     `(erc-inverse-face ((,c :inherit erc-default-face :inverse-video t)))
     `(erc-keep-place-indicator-arrow ((,c :foreground ,info)))
+    `(erc-keep-place-indicator-line ((,c :underline (:style wave :color ,underline-note))))
     `(erc-keyword-face ((,c :inherit modus-themes-bold :foreground ,keyword)))
     `(erc-my-nick-face ((,c :inherit modus-themes-bold :foreground ,name)))
     `(erc-my-nick-prefix-face ((,c :inherit modus-themes-bold :foreground ,name)))
